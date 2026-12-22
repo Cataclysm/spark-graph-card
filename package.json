@@ -1,0 +1,14 @@
+{
+  "name": "spark-graph-card",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small history graph for Home Assistant dashboards that colours its line by the measured value",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/test-graph.mjs && node tests/test-scales.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}
