@@ -164,6 +164,9 @@ npm test
 
 The tests run the card in [jsdom](https://github.com/jsdom/jsdom) with a fake Home Assistant and a fixed date.
 
+`tests/test-design.mjs` checks the design rules these cards share with the other Cataclysm cards: one type scale, colours from
+the theme with a default, clickable things that light up under the pointer, nothing nudged into place by pixels.
+
 ## Licence
 
 [MIT](LICENSE)
