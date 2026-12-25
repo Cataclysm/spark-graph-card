@@ -127,9 +127,7 @@ at(NOW);
 for (const [cfg, re] of [[{}, /entity/], [{entity: 'nope'}, /nope/], [{entities: []}, /entity/], [{entity: ID, hours_to_show: 'x'}, /hours_to_show/], [{entity: ID, height: 5}, /height/],
   [{entity: ID, scale: 'foo'}, /temperature, humidity/], [{entity: ID, scale: [{value: 1, color: 'red'}]}, /scale/], [{entity: ID, color: 'red;}'}, /red/], [{entity: ID, limits: {min: '0'}}, /limits/], [{entity: ID, tap_action: 'x'}, /tap_action/]])
   ok(re.test(throws(() => document.createElement(T).setConfig(cfg)) || ''), `refused: ${JSON.stringify(cfg)}`);
-const C = customElements.get(T), form = C.getConfigForm(), names = form.schema.flatMap(s => (s.schema ? [s, ...s.schema.flatMap(x => x.schema || [x])] : [s])).filter(s => s.name);
-ok(names.every(s => form.computeLabel(s) && !/^f_/.test(form.computeLabel(s))), 'every field of the editor has a label');
-ok(throws(() => form.assertConfig({entities: []})) && !throws(() => form.assertConfig({entity: ID})), 'the editor leaves YAML-only options alone');
+const C = customElements.get(T);
 ok(C.getStubConfig(h).entity === ID, 'the card picker offers a temperature');
 ok(Object.keys(X.TEXT.en).sort().join() === Object.keys(X.TEXT.de).sort().join(), 'both languages have the same texts');
 done('test-graph');

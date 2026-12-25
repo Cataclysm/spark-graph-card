@@ -26,5 +26,5 @@ const h = hassOf({'sensor.x': [5, 'kWh', 'energy']}, {ws: () => ({'sensor.x': [{
 let c = card('spark-graph-card', {entity: 'sensor.x', scale: [{value: 10, color: '#ff0000'}, {value: 0, color: '#0f0'}]}, h); await sleep();
 ok($(c, '.v span').style.color.replace(/ /g, '') === 'rgb(128,128,0)', 'own stops, in any order, blended', $(c, '.v span').style.color);
 c = card('spark-graph-card', {entity: 'sensor.x', scale: [{value: 0, color: 'var(--a)'}, {value: 10, color: 'red'}]}, h); await sleep();
-ok(/color-mix\(in srgb, var\(--a\), red 50\.0%\)/.test(c.shadowRoot.innerHTML), 'colours by name are blended by the browser');
+ok(/color-mix\(in srgb, var\(--a\), var\(--red-color, red\) 50\.0%\)/.test(c.shadowRoot.innerHTML), 'colours by name are blended by the browser');
 done('test-scales');
