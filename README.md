@@ -19,7 +19,7 @@ their own, chosen by the kind of sensor. No thresholds to set up.
 - Light on the recorder: graphs that draw together share one request, later only the news is fetched, and a reloaded page
   draws at once from the browser's storage.
 - Works as a card of its own or as a bare line inside another card.
-- Visual editor, your theme, your number and time format. English and German texts built in.
+- Visual editor for every option, your theme, your number and time format. English and German texts built in.
 - One JavaScript file, no build step, no dependencies.
 
 <!-- ha-marketplace:exclude-start -->
